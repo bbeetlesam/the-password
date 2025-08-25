@@ -1,4 +1,5 @@
-local Canvas = require("src.canvas")
+local Canvas = require("src.Canvas")
+local Act = require("src.Act")
 
 local mainCanvas = {}
 
@@ -20,9 +21,11 @@ function mainCanvas:load()
     self.canvas:addNew("main", 1280, 720, {})
 
     self:fitToScreen()
+    Act:load("Intro")
 end
 
 function mainCanvas:update(dt)
+    Act:update(dt)
 end
 
 function mainCanvas:draw()
@@ -30,19 +33,25 @@ function mainCanvas:draw()
     self.canvas:drawTo("main", function ()
         love.graphics.clear(1, 1, 1)
         love.graphics.setColor(1, 0, 0)
+
+        Act:draw()
     end)
 
     self.canvas:drawAll({"main"})
 end
 
-function mainCanvas:resize(_, _)
+function mainCanvas:resize(w, h)
     self:fitToScreen()
+    Act:resize(w, h)
 end
 
 function mainCanvas:mousepressed(x, y, button, _, presses)
+    local scaledX, scaledY = self:getMousePos(x, y)
+    Act:mousepressed(scaledX, scaledY, button, _, presses)
 end
 
 function mainCanvas:keypressed(key, isrepeat)
+    Act:keypressed(key, isrepeat)
 end
 
 -- for external uses
